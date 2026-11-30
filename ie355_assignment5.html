@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Assignment 5 | BetterUse Engineering</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #fff3f7;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #444;
+    line-height: 1.8;
+}
+
+.container {
+    position: relative;
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    padding: 45px;
+    border: 2px solid #f4c6d5;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(150, 80, 100, 0.12);
+    overflow: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 35px 10px;
+    position: relative;
+}
+
+h1 {
+    color: #b76e79;
+    font-size: 34px;
+    line-height: 1.4;
+}
+
+h2 {
+    color: #b76e79;
+    font-size: 24px;
+    border-bottom: 2px solid #f4c6d5;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #b76e79;
+    font-size: 19px;
+}
+
+p {
+    margin: 15px 0;
+}
+
+.company {
+    color: #b76e79;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.student-info {
+    color: #b76e79;
+    font-size: 17px;
+}
+
+.divider {
+    text-align: center;
+    color: #e9a1b7;
+    font-size: 23px;
+    margin: 25px 0;
+    letter-spacing: 9px;
+}
+
+.report-section {
+    background: #fff;
+    border: 1px solid #f4c6d5;
+    border-radius: 14px;
+    padding: 25px;
+    margin: 30px 0;
+    position: relative;
+}
+
+.report-section::before {
+    content: "🎀";
+    position: absolute;
+    top: -18px;
+    right: 15px;
+    font-size: 25px;
+}
+
+.highlight {
+    background: #fff0f5;
+    border-left: 5px solid #d88fa5;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.formula {
+    background: #fff5f8;
+    border: 1px dashed #e9a1b7;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-weight: bold;
+    color: #92566a;
+    overflow-wrap: anywhere;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 15px;
+}
+
+th {
+    background: #f4cdd9;
+    color: #744858;
+    padding: 13px;
+    border: 1px solid #e8b8c8;
+    text-align: left;
+}
+
+td {
+    border: 1px solid #edd0da;
+    padding: 12px;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background: #fff5f8;
+}
+
+tr:hover {
+    background: #fce8ef;
+}
+
+.figure-box {
+    background: #fff7fa;
+    border: 2px dashed #e9a1b7;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.figure-box svg {
+    width: 100%;
+    height: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+.caption {
+    font-style: italic;
+    font-size: 14px;
+    color: #777;
+}
+
+.diagram-scroll {
+    overflow-x: auto;
+}
+
+.diagram-scroll svg {
+    min-width: 650px;
+}
+
+pre {
+    background: #fff0f5;
+    border: 1px solid #efbdce;
+    border-radius: 10px;
+    padding: 20px;
+    color: #744858;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.result-card {
+    background: #fff0f5;
+    border: 1px solid #edb9cb;
+    border-radius: 12px;
+    text-align: center;
+    padding: 20px;
+}
+
+.result-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #b76e79;
+}
+
+.back {
+    display: inline-block;
+    background: #f7d4df;
+    color: #744858;
+    padding: 10px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back:hover {
+    background: #edafc3;
+}
+
+a {
+    color: #b76e79;
+    overflow-wrap: anywhere;
+}
+
+.references p {
+    background: #fff5f8;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.lights {
+    position: absolute;
+    top: 8px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+}
+
+.lights span {
+    width: 9px;
+    height: 9px;
+    background: #f4a5bd;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ed8fac;
+    animation: glow 2s infinite alternate;
+}
+
+.lights span:nth-child(even) {
+    animation-delay: 1s;
+}
+
+@keyframes glow {
+    from {
+        opacity: 0.3;
+    }
+    to {
+        opacity: 1;
+        box-shadow: 0 0 18px #f18eaf;
+    }
+}
+
+.corner {
+    position: absolute;
+    font-size: 32px;
+    pointer-events: none;
+}
+
+.top-left {
+    top: 25px;
+    left: 18px;
+}
+
+.top-right {
+    top: 25px;
+    right: 18px;
+}
+
+.butterfly {
+    position: absolute;
+    font-size: 27px;
+    pointer-events: none;
+    animation: flutter 4s ease-in-out infinite;
+}
+
+.butterfly-left {
+    top: 190px;
+    left: 12px;
+}
+
+.butterfly-right {
+    top: 250px;
+    right: 12px;
+}
+
+@keyframes flutter {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(10deg);
+    }
+}
+
+.floating-heart {
+    position: fixed;
+    top: -30px;
+    color: #e99bb5;
+    opacity: 0.45;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 10;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-30px) rotate(0deg);
+    }
+    to {
+        transform: translateY(110vh) rotate(180deg);
+    }
+}
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    .report-section {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+    }
+
+    .floating-heart {
+        display: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="lights">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<div class="corner top-left">🎀</div>
+<div class="corner top-right">🎀</div>
+
+<div class="butterfly butterfly-left">🦋</div>
+<div class="butterfly butterfly-right">🦋</div>
+
+<header>
+
+<a class="back" href="index.html">
+← Back to Assignments
+</a>
+
+<div class="divider">♡ ✧ 🎀 ✧ ♡</div>
+
+<div class="company">
+BetterUse Engineering
+</div>
+
+<h1>
+Assignment 5: Pareto and Fishbone Analysis
+</h1>
+
+<div class="subtitle">
+IE 355 – Human Factors and Ergonomics
+</div>
+
+<div class="student-info">
+
+<p><strong>Yasmeen Mohamed</strong></p>
+
+<p>Professor Paul Ranky</p>
+
+<p>New Jersey Institute of Technology</p>
+
+<p>Fall 2026 | November 30, 2026</p>
+
+</div>
+
+<div class="divider">♡ ✧ ♡ ✧ ♡</div>
+
+</header>
+
+<!-- SECTION 1 -->
+
+<section class="report-section">
+
+<h2>1. Executive Summary</h2>
+
+<p>
+This project applies the Pareto and fishbone methods to the ergonomic redesign of a handheld hair dryer. The objective is to prioritize usability problems and investigate plausible causes of arm and wrist fatigue.
+</p>
+
+<p>
+An illustrative dataset identifies weight-related fatigue, one-handed styling difficulty and noise as the first priorities. A cause-and-effect analysis then connects fatigue to physical loading, work methods and product design.
+</p>
+
+<p>
+Proposed improvements are evaluated through mechanical calculations and a repeatable validation plan.
+</p>
+
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="report-section">
+
+<h2>2. Product and Engineering Objectives</h2>
+
+<p>
+BetterUse Engineering seeks to reduce physical demands while preserving drying performance and safety. The preceding midterm identified weight, balance, wrist posture, control accessibility, noise and hands-free support as design opportunities [1].
+</p>
+
+<p>
+Assignment 5 extends that work by ranking problems and investigating causes rather than simply listing possible improvements.
+</p>
+
+<h3>Engineering Objectives</h3>
+
+<ul>
+<li>Identify high-frequency ergonomic concerns.</li>
+<li>Calculate cumulative proportions.</li>
+<li>Develop a cause-and-effect model.</li>
+<li>Select measurable redesign targets.</li>
+<li>Establish a reproducible test procedure.</li>
+</ul>
+
+</section>
+
+<!-- SECTION 3 -->
+
+<section class="report-section">
+
+<h2>3. Pareto Method</h2>
+
+<p>
+A Pareto chart combines descending frequency bars with a cumulative percentage line. It helps engineers allocate resources to the most common categories.
+</p>
+
+<p>
+The 80/20 principle is a heuristic, not a mathematical law. The actual concentration depends on the data. Frequency alone does not establish severity or causation; safety-critical issues require independent assessment.
+</p>
+
+<div class="highlight">
+
+<strong>Data Status:</strong>
+
+<p>
+The midterm contains 20 engineering questions, but no recorded respondent frequencies. The following 100 reports are a hypothetical worked example, not survey findings.
+</p>
+
+<p>
+The baseline and redesign values throughout this report are also assumptions or targets, not physical test results.
+</p>
+
+</div>
+
+</section>
+
+<!-- SECTION 4 -->
+
+<section class="report-section">
+
+<h2>4. HFE Application: Ranking Ergonomic Problems</h2>
+
+<p>
+The unit of analysis is one coded ergonomic problem report. In a future study, each report will receive one primary category to avoid double counting. A participant may report multiple distinct problems.
+</p>
+
+<p>
+The example below uses six mutually exclusive primary codes. The one-handed styling category includes inability to use both hands for styling due to lack of support.
+</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Rank</th>
+<th>Ergonomic Problem</th>
+<th>Count</th>
+<th>Percentage</th>
+<th>Cumulative Percentage</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Weight / arm fatigue</td>
+<td>35</td>
+<td>35%</td>
+<td>35%</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>One-handed styling</td>
+<td>25</td>
+<td>25%</td>
+<td>60%</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Excessive noise</td>
+<td>20</td>
+<td>20%</td>
+<td>80%</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Uncomfortable grip</td>
+<td>10</td>
+<td>10%</td>
+<td>90%</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Excessive heat</td>
+<td>6</td>
+<td>6%</td>
+<td>96%</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Button placement</td>
+<td>4</td>
+<td>4%</td>
+<td>100%</td>
+</tr>
+
+<tr>
+<th colspan="2">Total</th>
+<th>100</th>
+<th>100%</th>
+<th>100%</th>
+</tr>
+
+</table>
+
+</div>
+
+<h3>Mathematical Foundation</h3>
+
+<div class="formula">
+Total N = Σ fᵢ<br>
+N = 35 + 25 + 20 + 10 + 6 + 4 = 100 reports
+</div>
+
+<div class="formula">
+Percentage Pᵢ = (fᵢ / N) × 100
+</div>
+
+<div class="formula">
+Cumulative percentage Cᵢ = Σ Pⱼ<br>
+For j = 1 through i
+</div>
+
+<div class="formula">
+P₂ = (25 / 100) × 100 = 25%<br>
+C₂ = 35 + 25 = 60%<br>
+C₃ = 60 + 20 = 80%
+</div>
+
+<div class="figure-box">
+
+<h3>Figure 1. Pareto Chart</h3>
+
+<div class="diagram-scroll">
+
+<svg viewBox="0 0 800 460"
+xmlns="http://www.w3.org/2000/svg"
+role="img"
+aria-label="Pareto chart of hypothetical ergonomic problems">
+
+<rect width="800" height="460" fill="white"/>
+
+<text x="400" y="30" text-anchor="middle"
+font-size="20" font-weight="bold" fill="#b76e79">
+Hair Dryer Ergonomic Problems
+</text>
+
+<!-- Grid lines -->
+
+<g stroke="#eadce1" stroke-width="1">
+
+<line x1="70" y1="350" x2="730" y2="350"/>
+<line x1="70" y1="290" x2="730" y2="290"/>
+<line x1="70" y1="230" x2="730" y2="230"/>
+<line x1="70" y1="170" x2="730" y2="170"/>
+<line x1="70" y1="110" x2="730" y2="110"/>
+<line x1="70" y1="50" x2="730" y2="50"/>
+
+</g>
+
+<!-- Axes -->
+
+<g stroke="#777" stroke-width="1.5">
+
+<line x1="70" y1="50" x2="70" y2="350"/>
+<line x1="70" y1="350" x2="730" y2="350"/>
+<line x1="730" y1="50" x2="730" y2="350"/>
+
+</g>
+
+<!-- Axis labels -->
+
+<g font-size="13" fill="#555" text-anchor="end">
+
+<text x="60" y="355">0</text>
+<text x="60" y="295">20</text>
+<text x="60" y="235">40</text>
+<text x="60" y="175">60</text>
+<text x="60" y="115">80</text>
+<text x="60" y="55">100</text>
+
+</g>
+
+<g font-size="13" fill="#555">
+
+<text x="740" y="355">0%</text>
+<text x="740" y="295">20%</text>
+<text x="740" y="235">40%</text>
+<text x="740" y="175">60%</text>
+<text x="740" y="115">80%</text>
+<text x="740" y="55">100%</text>
+
+</g>
+
+<!-- Frequency bars -->
+
+<g fill="#dfa0b5">
+
+<rect x="85" y="245" width="80" height="105"/>
+<rect x="195" y="275" width="80" height="75"/>
+<rect x="305" y="290" width="80" height="60"/>
+<rect x="415" y="320" width="80" height="30"/>
+<rect x="525" y="332" width="80" height="18"/>
+<rect x="635" y="338" width="80" height="12"/>
+
+</g>
+
+<g fill="#555" font-size="14" text-anchor="middle">
+
+<text x="125" y="263">35</text>
+<text x="235" y="268">25</text>
+<text x="345" y="283">20</text>
+<text x="455" y="313">10</text>
+<text x="565" y="325">6</text>
+<text x="675" y="331">4</text>
+
+</g>
+
+<!-- 80 percent reference -->
+
+<line x1="70" y1="110" x2="730" y2="110"
+stroke="#999" stroke-dasharray="7 5"/>
+
+<!-- Cumulative line -->
+
+<polyline
+points="125,245 235,170 345,110 455,80 565,62 675,50"
+fill="none"
+stroke="#a94f70"
+stroke-width="3"/>
+
+<g fill="#a94f70">
+
+<circle cx="125" cy="245" r="5"/>
+<circle cx="235" cy="170" r="5"/>
+<circle cx="345" cy="110" r="5"/>
+<circle cx="455" cy="80" r="5"/>
+<circle cx="565" cy="62" r="5"/>
+<circle cx="675" cy="50" r="5"/>
+
+</g>
+
+<g fill="#a94f70" font-size="14"
+font-weight="bold" text-anchor="middle">
+
+<text x="125" y="230">35%</text>
+<text x="235" y="155">60%</text>
+<text x="345" y="95">80%</text>
+<text x="455" y="65">90%</text>
+<text x="565" y="47">96%</text>
+<text x="675" y="72">100%</text>
+
+</g>
+
+<!-- Category labels -->
+
+<g fill="#555" font-size="13" text-anchor="middle">
+
+<text x="125" y="372">Weight /</text>
+<text x="125" y="389">Fatigue</text>
+
+<text x="235" y="372">One-handed</text>
+<text x="235" y="389">Styling</text>
+
+<text x="345" y="372">Noise</text>
+<text x="455" y="372">Grip</text>
+<text x="565" y="372">Heat</text>
+<text x="675" y="372">Buttons</text>
+
+</g>
+
+<text x="20" y="200"
+transform="rotate(-90 20 200)"
+text-anchor="middle"
+font-size="13" fill="#555">
+Frequency of Reports
+</text>
+
+<!-- Legend -->
+
+<rect x="190" y="418" width="20" height="14"
+fill="#dfa0b5"/>
+
+<text x="220" y="430" font-size="14" fill="#555">
+Frequency
+</text>
+
+<line x1="390" y1="425" x2="430" y2="425"
+stroke="#a94f70" stroke-width="3"/>
+
+<circle cx="410" cy="425" r="4" fill="#a94f70"/>
+
+<text x="440" y="430" font-size="14" fill="#555">
+Cumulative Percentage
+</text>
+
+</svg>
+
+</div>
+
+<p class="caption">
+Figure 1. Pareto chart of hypothetical ergonomic problem reports.
+</p>
+
+</div>
+
+</section>
+
+<!-- SECTION 5 -->
+
+<section class="report-section">
+
+<h2>5. Pareto Algorithm and Engineering Interpretation</h2>
+
+<h3>Repeatable Procedure (Pseudocode)</h3>
+
+<pre>
+INPUT: Coded problem reports or category counts
+
+1. Count reports in each category.
+   Reject invalid negative counts.
+
+2. Sort categories by descending count.
+   Break ties alphabetically.
+
+3. Compute N = sum of all counts.
+   Stop if N = 0.
+
+4. Set cumulative = 0.
+
+5. For each category in sorted order:
+
+   percent = 100 × count / N
+
+   cumulative = cumulative + percent
+
+   Output category, count,
+   percent and cumulative percentage.
+
+6. Plot counts as bars and cumulative
+   percentages as a line.
+
+7. Select the smallest leading set
+   reaching at least 80%.
+
+OUTPUT:
+Ranked priorities, chart and cumulative percentages.
+</pre>
+
+<h3>Interpretation and Action Priorities</h3>
+
+<p>
+The first three categories account for 80 of 100 example reports. They represent three of six categories, not 20% of categories.
+</p>
+
+<p>
+Addressing them targets 80% of example reports but does not guarantee an 80% reduction in actual complaints. Heat and electrical hazards must still be treated as safety priorities regardless of frequency.
+</p>
+
+<div class="highlight">
+
+<strong>Primary Engineering Priorities:</strong>
+
+<p>
+Weight-related fatigue, one-handed styling difficulty, and excessive noise account for 80% of the hypothetical problem reports.
+</p>
+
+</div>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Priority</th>
+<th>Proposed Response</th>
+<th>Performance Metric</th>
+</tr>
+
+<tr>
+<td>Weight / fatigue</td>
+<td>Lighter housing and rebalanced components</td>
+<td>Mass, wrist torque and discomfort</td>
+</tr>
+
+<tr>
+<td>One-handed styling</td>
+<td>Adjustable support stand and accessible controls</td>
+<td>Handheld time and task success</td>
+</tr>
+
+<tr>
+<td>Noise</td>
+<td>Quieter motor and fan; vibration isolation</td>
+<td>Sound level at a fixed distance</td>
+</tr>
+
+<tr>
+<td>Other concerns</td>
+<td>Improved grip, insulation and reachable buttons</td>
+<td>Grip comfort, temperature and errors</td>
+</tr>
+
+</table>
+
+</div>
+
+<p>
+In a real study, the same coding rules should be applied before and after redesign. Compare report rates per participant or per task when sample sizes differ.
+</p>
+
+</section>
+
+<!-- SECTION 6 -->
+
+<section class="report-section">
+
+<h2>6. Fishbone Diagramming Method</h2>
+
+<p>
+The fishbone or Ishikawa diagram organizes potential causes of a defined effect into branches. It supports systematic investigation but does not prove that a listed cause is responsible.
+</p>
+
+<p>
+The categories should be adapted to the human-product system rather than forced into manufacturing categories.
+</p>
+
+<h3>HCE Application: Arm and Wrist Fatigue</h3>
+
+<p>
+Human-centered engineering (HCE) considers the interaction between the user, device, activity and environment.
+</p>
+
+<p>
+The selected effect is arm and wrist fatigue during a standardized 15-minute drying and styling session. The diagram below identifies six groups of possible contributing factors.
+</p>
+
+<div class="figure-box">
+
+<h3>Figure 2. Fishbone Diagram</h3>
+
+<div class="diagram-scroll">
+
+<svg viewBox="0 0 1000 470"
+xmlns="http://www.w3.org/2000/svg"
+role="img"
+aria-label="Fishbone diagram of potential causes of arm and wrist fatigue">
+
+<rect width="1000" height="470" fill="white"/>
+
+<!-- Main spine -->
+
+<line x1="35" y1="235" x2="815" y2="235"
+stroke="#b76e79" stroke-width="4"/>
+
+<polygon points="815,235 800,227 800,243"
+fill="#b76e79"/>
+
+<!-- Upper branches -->
+
+<g stroke="#b76e79" stroke-width="3">
+
+<line x1="90" y1="135" x2="220" y2="235"/>
+<line x1="330" y1="135" x2="460" y2="235"/>
+<line x1="570" y1="135" x2="700" y2="235"/>
+
+<!-- Lower branches -->
+
+<line x1="90" y1="335" x2="220" y2="235"/>
+<line x1="330" y1="335" x2="460" y2="235"/>
+<line x1="570" y1="335" x2="700" y2="235"/>
+
+</g>
+
+<!-- Upper category headings -->
+
+<g font-size="20" font-weight="bold" fill="#b76e79">
+
+<text x="40" y="40">Product Design</text>
+<text x="280" y="40">Materials</text>
+<text x="520" y="40">User Factors</text>
+
+</g>
+
+<g font-size="16" fill="#444">
+
+<text x="40" y="70">• High mass</text>
+<text x="40" y="95">• Forward center of mass</text>
+
+<text x="280" y="70">• Heavy housing</text>
+<text x="280" y="95">• Low grip friction</text>
+
+<text x="520" y="70">• Different hand sizes</text>
+<text x="520" y="95">• Variable grip capacity</text>
+
+</g>
+
+<!-- Lower categories -->
+
+<g font-size="20" font-weight="bold" fill="#b76e79">
+
+<text x="40" y="375">Work Methods</text>
+<text x="280" y="375">Environment</text>
+<text x="520" y="375">Equipment</text>
+
+</g>
+
+<g font-size="16" fill="#444">
+
+<text x="40" y="405">• Long holding duration</text>
+<text x="40" y="430">• Raised arm posture</text>
+
+<text x="280" y="405">• Restricted workspace</text>
+<text x="280" y="430">• Cord pulls</text>
+
+<text x="520" y="405">• No support stand</text>
+<text x="520" y="430">• Hard-to-reach controls</text>
+
+</g>
+
+<!-- Main effect -->
+
+<rect x="820" y="185" width="170" height="100"
+rx="15" fill="#f7d4df"
+stroke="#b76e79" stroke-width="2"/>
+
+<g text-anchor="middle"
+font-size="19" font-weight="bold" fill="#92566a">
+
+<text x="905" y="225">Arm and Wrist</text>
+<text x="905" y="252">Fatigue</text>
+
+</g>
+
+</svg>
+
+</div>
+
+<p class="caption">
+Figure 2. Cause-and-effect diagram for hair dryer arm and wrist fatigue. All branches represent hypotheses.
+</p>
+
+</div>
+
+<h3>Repeatable Root Cause Procedure</h3>
+
+<ol>
+
+<li>Define the effect and task conditions.</li>
+
+<li>Observe users and record symptoms, posture and device characteristics.</li>
+
+<li>Group candidate causes and ask why each may contribute.</li>
+
+<li>Connect each cause to a measurable variable.</li>
+
+<li>Test one design factor at a time where feasible.</li>
+
+<li>Evaluate the combined redesign.</li>
+
+<li>Confirm or reject causes based on measurements and repeat the analysis after changes.</li>
+
+</ol>
+
+</section>
+
+<!-- SECTION 7 -->
+
+<section class="report-section">
+
+<h2>7. Root Cause Analysis and Testable Hypotheses</h2>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Cause Category</th>
+<th>Mechanism / Hypothesis</th>
+<th>Verification</th>
+</tr>
+
+<tr>
+<td>Product design</td>
+<td>Mass and forward balance increase gravitational loading.</td>
+<td>Weigh the device, locate its center of mass and calculate torque.</td>
+</tr>
+
+<tr>
+<td>Materials</td>
+<td>Low friction may require greater grip force; housing mass adds load.</td>
+<td>Compare material mass and dry grip friction.</td>
+</tr>
+
+<tr>
+<td>User factors</td>
+<td>Hand size and grip capacity affect control and effort.</td>
+<td>Measure hand dimensions and compare comfort across users.</td>
+</tr>
+
+<tr>
+<td>Work methods</td>
+<td>Prolonged holding and raised arm posture increase exposure.</td>
+<td>Record handheld time and arm angles.</td>
+</tr>
+
+<tr>
+<td>Environment</td>
+<td>Cord restriction and limited space may cause awkward posture.</td>
+<td>Observe cord pulls and motion in a fixed workspace.</td>
+</tr>
+
+<tr>
+<td>Equipment</td>
+<td>No stand and distant controls may prolong holding or require grip changes.</td>
+<td>Compare supported tasks and control reach.</td>
+</tr>
+
+</table>
+
+</div>
+
+<h3>Example Causal Chain: Five Whys Approach</h3>
+
+<div class="highlight">
+
+<p>
+<strong>Why 1:</strong> Why might the wrist become fatigued?<br>
+The user resists sustained external torque.
+</p>
+
+<p>
+<strong>Why 2:</strong> Why is torque high?<br>
+The device has substantial mass and a forward center of mass.
+</p>
+
+<p>
+<strong>Why 3:</strong> Why is the center of mass forward?<br>
+The component arrangement may place heavy elements away from the grip.
+</p>
+
+<p>
+<strong>Why 4:</strong> Why is this arrangement retained?<br>
+Packaging constraints may have been prioritized over balance.
+</p>
+
+<p>
+<strong>Why 5:</strong> Why might balance be overlooked?<br>
+A measurable ergonomic design target may not have been specified.
+</p>
+
+</div>
+
+<p>
+This chain is a hypothesis to test, not a confirmed history of the product.
+</p>
+
+</section>
+
+<!-- SECTION 8 -->
+
+<section class="report-section">
+
+<h2>8. Engineering Calculations: Mechanical Loading</h2>
+
+<h3>Engineering Assumptions</h3>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Parameter</th>
+<th>Existing Design</th>
+<th>Proposed Design</th>
+</tr>
+
+<tr>
+<td>Mass</td>
+<td>0.80 kg</td>
+<td>0.55 kg</td>
+</tr>
+
+<tr>
+<td>Perpendicular moment arm</td>
+<td>0.12 m</td>
+<td>0.07 m</td>
+</tr>
+
+<tr>
+<td>Gravitational acceleration</td>
+<td>9.81 m/s²</td>
+<td>9.81 m/s²</td>
+</tr>
+
+</table>
+
+</div>
+
+<p>
+These assumptions are based on the preceding midterm project [1].
+</p>
+
+<h3>Force Calculation</h3>
+
+<div class="formula">
+
+F = m × g<br><br>
+
+Existing design:<br>
+F₁ = 0.80 × 9.81 = 7.848 N<br><br>
+
+Proposed design:<br>
+F₂ = 0.55 × 9.81 = 5.3955 N
+
+</div>
+
+<h3>Mass Reduction</h3>
+
+<div class="formula">
+
+Mass reduction = (0.80 − 0.55) / 0.80 × 100<br>
+
+Mass reduction = 31.25%
+
+</div>
+
+<h3>Wrist Torque Calculation</h3>
+
+<div class="formula">
+
+τ = F × d<br><br>
+
+Existing torque:<br>
+τ₁ = 7.848 × 0.12 = 0.94176 N·m<br><br>
+
+Proposed torque:<br>
+τ₂ = 5.3955 × 0.07 = 0.377685 N·m
+
+</div>
+
+<h3>Torque Reduction</h3>
+
+<div class="formula">
+
+Torque reduction =<br>
+(0.94176 − 0.377685) / 0.94176 × 100<br><br>
+
+Torque reduction ≈ 59.9%
+
+</div>
+
+<div class="results-grid">
+
+<div class="result-card">
+<div class="result-number">31.25%</div>
+Mass Reduction
+</div>
+
+<div class="result-card">
+<div class="result-number">59.9%</div>
+Wrist Torque Reduction
+</div>
+
+</div>
+
+<p>
+Rounded values match the midterm. This static model uses the assumed perpendicular moment arms. It excludes acceleration, grip forces and arm weight and does not directly predict injury or fatigue.
+</p>
+
+</section>
+
+<!-- SECTION 9 -->
+
+<section class="report-section">
+
+<h2>9. Additional Analytical Comparisons</h2>
+
+<h3>Handheld Exposure and Support Stand</h3>
+
+<p>
+The proposed stand reduces handheld duration from 15 minutes (900 seconds) to 5 minutes (300 seconds).
+</p>
+
+<div class="formula">
+
+Handheld time reduction =<br>
+(15 − 5) / 15 × 100 = 66.7%
+
+</div>
+
+<p>
+A simplified external force-time exposure index compares the baseline and combined design.
+</p>
+
+<div class="formula">
+
+E = F × t<br><br>
+
+Existing exposure:<br>
+E₁ = 7.848 × 900 = 7,063.2 N·s<br><br>
+
+Proposed exposure:<br>
+E₂ = 5.3955 × 300 = 1,618.65 N·s<br><br>
+
+Reduction =<br>
+(7,063.2 − 1,618.65) / 7,063.2 × 100<br><br>
+
+Reduction ≈ 77.1%
+
+</div>
+
+<p>
+This is not a physiological fatigue measurement and excludes stand-supported loading and transition effort.
+</p>
+
+<h3>Noise Analysis</h3>
+
+<p>
+The assumed existing sound level is 85 dB, while the proposed target is 75 dB.
+</p>
+
+<div class="formula">
+
+I₂ / I₁ = 10<sup>(75 − 85)/10</sup><br><br>
+
+I₂ / I₁ = 0.10<br><br>
+
+Sound intensity reduction = (1 − 0.10) × 100<br><br>
+
+Sound intensity reduction = 90%
+
+</div>
+
+<p>
+This represents a reduction in sound intensity, not perceived loudness. Actual sound pressure levels should be measured using the same meter, distance, operating mode and room conditions.
+</p>
+
+<h3>Wrist Posture and Control Accessibility</h3>
+
+<div class="formula">
+
+Wrist deviation reduction =<br>
+(30° − 10°) / 30° × 100 = 66.7%
+
+</div>
+
+<div class="formula">
+
+Thumb travel reduction =<br>
+(60 − 30) / 60 × 100 = 50%
+
+</div>
+
+<p>
+These geometric targets do not establish equivalent risk reductions. Test a 35 mm initial handle diameter against 30 mm and 40 mm alternatives, covering varied hand sizes.
+</p>
+
+<div class="results-grid">
+
+<div class="result-card">
+<div class="result-number">66.7%</div>
+Handheld Time Reduction
+</div>
+
+<div class="result-card">
+<div class="result-number">77.1%</div>
+Force-Time Exposure Reduction
+</div>
+
+<div class="result-card">
+<div class="result-number">90%</div>
+Sound Intensity Reduction
+</div>
+
+<div class="result-card">
+<div class="result-number">66.7%</div>
+Wrist Deviation Reduction
+</div>
+
+<div class="result-card">
+<div class="result-number">50%</div>
+Thumb Travel Reduction
+</div>
+
+</div>
+
+<div class="highlight">
+
+<strong>Important:</strong>
+All calculated improvements are based on engineering assumptions and proposed design targets, not experimentally verified results.
+
+</div>
+
+</section>
+
+<!-- SECTION 10 -->
+
+<section class="report-section">
+
+<h2>10. Proposed Human-Centered Redesign</h2>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Design Feature</th>
+<th>Engineering Target / Rationale</th>
+</tr>
+
+<tr>
+<td>Lightweight balanced body</td>
+<td>0.55 kg mass and 0.07 m assumed moment arm.</td>
+</tr>
+
+<tr>
+<td>Handle and controls</td>
+<td>35 mm initial diameter, textured grip and 30 mm thumb travel.</td>
+</tr>
+
+<tr>
+<td>Support stand</td>
+<td>Stable, heat-resistant holder with adjustable angle and no blocked airflow.</td>
+</tr>
+
+<tr>
+<td>Motor and fan</td>
+<td>75 dB target under comparable test conditions while preserving airflow.</td>
+</tr>
+
+<tr>
+<td>Safety and maintenance</td>
+<td>Thermal protection, guarded intake and removable filter. Verify applicable safety requirements.</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- SECTION 11 -->
+
+<section class="report-section">
+
+<h2>11. Engineering Validation Plan</h2>
+
+<p>
+Recruit a proposed pilot group of 20 consenting adult users with varied hand sizes and handedness.
+</p>
+
+<p>
+Use the same standardized styling task, settings, workspace and task duration for the existing and redesigned devices. Counterbalance device order and provide rest between trials.
+</p>
+
+<p>
+Use safe, inspected equipment and stop if discomfort or a hazard occurs. Electrical and thermal hazard tests belong in a qualified laboratory, not user sessions.
+</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Measure</th>
+<th>Method</th>
+<th>Proposed Target</th>
+</tr>
+
+<tr>
+<td>Mass / torque</td>
+<td>Scale and center-of-mass measurement; F × d</td>
+<td>≤ 0.55 kg; approximately 0.378 N·m in modeled posture</td>
+</tr>
+
+<tr>
+<td>Wrist deviation</td>
+<td>Video or goniometer during the same task phase</td>
+<td>≤ 10° in target posture</td>
+</tr>
+
+<tr>
+<td>Handheld duration</td>
+<td>Stopwatch or video coding</td>
+<td>≤ 5 minutes per 15-minute session</td>
+</tr>
+
+<tr>
+<td>Sound level</td>
+<td>A-weighted meter with fixed distance and settings</td>
+<td>≤ 75 dBA design target</td>
+</tr>
+
+<tr>
+<td>Discomfort</td>
+<td>0–10 self-rating before and after each task</td>
+<td>Lower mean change than baseline</td>
+</tr>
+
+<tr>
+<td>Usability / performance</td>
+<td>Task success, errors and drying time</td>
+<td>No worse than baseline</td>
+</tr>
+
+<tr>
+<td>Stand and thermal safety</td>
+<td>Qualified engineering tests</td>
+<td>Pass applicable requirements</td>
+</tr>
+
+</table>
+
+</div>
+
+<h3>Evaluation Method</h3>
+
+<div class="formula">
+
+Individual change = Redesigned value − Baseline value<br><br>
+
+Mean paired change = Σ individual changes / n
+
+</div>
+
+<p>
+For each participant, compute the change for each metric. Calculate the mean paired change and report variability and sample size.
+</p>
+
+<p>
+Record problem frequencies using the same coding procedure and rebuild the Pareto chart. Revisit the fishbone hypotheses using measured evidence.
+</p>
+
+<p>
+The proposed targets are internal engineering goals, not certified safety thresholds.
+</p>
+
+</section>
+
+<!-- SECTION 12 -->
+
+<section class="report-section">
+
+<h2>12. Conclusion</h2>
+
+<p>
+The Pareto method provides a reproducible way to prioritize ergonomic concerns, while the fishbone method helps identify potential causes that can be tested.
+</p>
+
+<p>
+The worked example prioritizes weight-related fatigue, one-handed styling and noise.
+</p>
+
+<p>
+Mechanical modeling suggests that reduced mass, improved balance and hands-free support could substantially reduce external loading.
+</p>
+
+<p>
+Actual user testing and safety verification are required before concluding that the redesign improves comfort or performance.
+</p>
+
+</section>
+
+<!-- REFERENCES -->
+
+<section class="report-section references">
+
+<h2>References</h2>
+
+<p>
+
+<strong>[1] BetterUse Engineering. (2026).</strong><br>
+
+IE 355 Midterm Assignment – Ergonomic Hair Dryer Redesign.<br>
+
+<a href="https://yasmeen55555.github.io/ie355-website/ie355_midterm.html"
+target="_blank" rel="noopener noreferrer">
+
+View IE 355 Midterm Assignment
+
+</a>
+
+</p>
+
+<p>
+
+<strong>[2] American Society for Quality (ASQ).</strong><br>
+
+Pareto Chart – Definition, Methodology, and Applications.<br>
+
+<a href="https://asq.org/quality-resources/pareto"
+target="_blank" rel="noopener noreferrer">
+
+https://asq.org/quality-resources/pareto
+
+</a>
+
+</p>
+
+<p>
+
+<strong>[3] American Society for Quality (ASQ).</strong><br>
+
+Fishbone Diagram – Cause-and-Effect Analysis.<br>
+
+<a href="https://asq.org/quality-resources/fishbone"
+target="_blank" rel="noopener noreferrer">
+
+https://asq.org/quality-resources/fishbone
+
+</a>
+
+</p>
+
+<p>
+
+<strong>[4] Professor Paul Ranky.</strong><br>
+
+IE 355 Assignment 5 Instructions, Fall 2026.<br>
+
+New Jersey Institute of Technology.<br>
+
+Course material.
+
+</p>
+
+</section>
+
+<div class="divider">🎀 ♡ ✧ ♡ 🎀</div>
+
+</div>
+
+<!-- ANIMATED HEARTS AND SPARKLES -->
+
+<script>
+
+const decorations = ["♡", "♥", "✧", "♡", "✦"];
+
+for (let i = 0; i < 24; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.className = "floating-heart";
+
+    heart.textContent =
+        decorations[Math.floor(Math.random() * decorations.length)];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    heart.style.animationDuration =
+        (10 + Math.random() * 15) + "s";
+
+    heart.style.animationDelay =
+        (-Math.random() * 20) + "s";
+
+    heart.setAttribute("aria-hidden", "true");
+
+    document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
